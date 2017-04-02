@@ -24,7 +24,7 @@ Sound effects don't have to be hard as they used to be. Now you can include soun
 - `vol` **(optional)** is an integer from 0-100 specifying the volume
 - `priority` **(optional)** is an integer for _**future**_ implementation of a prioirity queue
 - `language` **(optional)** is a string for the [gTTS language](https://github.com/pndurette/gTTS#lang_list)
-- `delete` is a boolean value. `True` if you want the Sfx cog to attempt to delete the sound effect after it's played
+- `delete` **(optional)** is a boolean value. `True` if you want the Sfx cog to attempt to delete the sound effect after it's played
 - `tchan` **(optional)** is the discord text channel object for _**future**_ implementation of text channel things
 
 <br>
