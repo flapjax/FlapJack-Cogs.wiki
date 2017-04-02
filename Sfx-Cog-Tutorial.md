@@ -27,8 +27,8 @@ Sound effects don't have to be as hard as they used to be. Now you can include s
 
 <br>
 
-**Just show me a friggin' example!**  
-&nbsp;&nbsp;&nbsp;&nbsp;*Fine...*  
+**Just show me an example!**  
+&nbsp;&nbsp;&nbsp;&nbsp;*OK!*  
 
 ```python
 from discord.ext import commands
