@@ -1,5 +1,3 @@
-![](http://i.imgur.com/7drHiqr.gif)
-
 Sound effects don't have to be hard as they used to be. Now you can include sound effects and text-to-speech in your own cog by using the Sfx cog as an API. The following class methods are available once you use `get_cog('Sfx')`. They will return `True` if queuing was successful, and `False` if queuing failed.
 
 ```python
