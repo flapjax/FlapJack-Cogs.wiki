@@ -17,7 +17,7 @@ Sound effects don't have to be hard as they used to be. Now you can include soun
                          delete: bool=False,
                           tchan: discord.Channel=None):
 ```
-How do the arguments work?
+**How do the arguments work?**
 - `vchan` is the discord voice channel object where the sound is to be played
 - `text` is a string of the text to convert to TTS
 - `path` is the path to the sound effect file
@@ -26,7 +26,11 @@ How do the arguments work?
 - `language` **(optional)** is a string for the [gTTS language](https://github.com/pndurette/gTTS#lang_list)
 - `tchan` **(optional)** is the discord text channel object for _**future**_ implementation of text channel things
 
-Just show me a friggin' example! *Fine...*
+<br>
+
+**Just show me a friggin' example!**  
+&nbsp;&nbsp;&nbsp;&nbsp;*Fine...*  
+
 ```python
 from discord.ext import commands
 
@@ -61,10 +65,28 @@ class SfxTest:
             await self.bot.say("You're not in a voice channel.")
             return
 
-        if not self.sfx.enqueue_sfx(vchan, '/data/sfxtest/your_sound.mp3'):
+        if not self.sfx.enqueue_sfx(vchan, '/data/your_folder/your_sound.mp3'):
             await self.bot("Failed to queue sfx.")
 
 
 def setup(bot):
     bot.add_cog(SfxTest(bot))
 ```
+<br>
+
+I gotta run, folks. Droppy Jr. will stick around to answer the rest of your questions.  
+
+![](http://i.imgur.com/Tfcg9H8.png)  
+
+**This is bullcrap. How does this even work?**  
+> The Sfx cog maintains an async queue of sound effects for each voice client. The queue is First In, First Out (FIFO). This means all sound effects play nice and wait their turn. No cutting!  
+
+<br>
+
+**This totally breaks the core audio cog, right?**  
+> You might be surprised how far this project has come. This cog is very polite. If an existing voice client is playing audio and a sound effect is queued, Sfx can pause the existing audio, play the Sfx queue, and then resume the existing audio. This means it's fairly agnostic and can theoretically work with any other audio cog.  
+
+<br>
+
+**But... I mean... this *totally* breaks the core audio cog, right?**  
+> Not *totally*! Thanks to some monkeypatching, there are very few cases where this conflicts with core audio. It can interrupt core audio streams just fine without breaking them, and when core audio interrupts an Sfx queue, the Sfx queue just gives up and goes home. Like I said, it's very polite. The biggest known issue at the moment, is when an Sfx queue is playing, and someone tries to interrupt it with a *brand new* core audio stream, the voice client generally disconnects and you'll have to start the audio stream again. If you find additional problems, please open an [issue](https://github.com/flapjax/FlapJack-Cogs/issues) on the repo.
