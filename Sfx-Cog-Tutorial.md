@@ -77,7 +77,7 @@ I gotta run, folks. Droppy Jr. will stick around to answer the rest of your ques
 
 ![](http://i.imgur.com/Tfcg9H8.png)  
 
-**This is bullcrap. How does this even work?**  
+**Wut. How does this even work?**  
 > The Sfx cog maintains an async queue of sound effects for each voice client. The queue is First In, First Out (FIFO). This means all sound effects play nice and wait their turn. No cutting!  
 
 <br>
