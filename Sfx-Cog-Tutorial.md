@@ -54,7 +54,7 @@ class SfxTest:
         text = ''.join(text)
 
         if not self.sfx.enqueue_tts(vchan, text):
-            await self.bot("Failed to queue TTS.")
+            await self.bot.say("Failed to queue TTS.")
 
     @commands.command(pass_context=True, no_pm=True)
     async def sfxtest(self, ctx):
@@ -66,7 +66,7 @@ class SfxTest:
             return
 
         if not self.sfx.enqueue_sfx(vchan, '/data/your_folder/your_sound.mp3'):
-            await self.bot("Failed to queue sfx.")
+            await self.bot.say("Failed to queue sfx.")
 
 
 def setup(bot):
