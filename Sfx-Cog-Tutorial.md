@@ -78,7 +78,22 @@ I gotta run, folks. Droppy Jr. will stick around to answer the rest of your ques
 ![](http://i.imgur.com/Tfcg9H8.png)  
 
 **Wut. How does this even work?**  
-> The Sfx cog maintains an async queue of sound effects for each voice client. The queue is First In, First Out (FIFO). This means all sound effects play nice and wait their turn. No cutting!  
+> The Sfx cog uses queues to play sound effects in an orderly fashion. The queues are First In, First Out (FIFO). This means all sound effects play nice and wait their turn. No cutting!  
+
+<br>
+
+**Can I use Sfx as a standalone cog?**
+> Yes! The cog contains some fantastic sound effect management commands written by tmerc. Sfx is backwards compatible with tmerc's playsound cog (more to come on this).
+
+<br>
+
+**Can Sfx be used on multiple servers at the same time?**
+> Yes! Sfx maintains a separate queue for each server. If your bot has the processing power to handle multiple audio streams, Sfx can do it.
+
+<br>
+
+**What about mutiple channels on the same server at the same time?**
+> Yep! Sfx takes care of the logistics. Discord allows only one active voice connection per server, so the bot will hop between channels as required, but it works.
 
 <br>
 
