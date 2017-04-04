@@ -1,4 +1,4 @@
-Sound effects don't have to be as hard as they used to be. Now you can include sound effects and text-to-speech in your own cog by using the Sfx cog as an API. The following class methods are available once you use `get_cog('Sfx')`. They will return `True` if queuing was successful, and `False` if queuing failed.
+Sound effects can be difficult to implement. Discord just isn't (for the time being) designed to support playing of sound effects in multiple voice channels. The goal of this project was to make sound effects a little easier for everyone. In addition to being a great standalone SFX/TTS cog, you can also include sound effects and text-to-speech in your own cog by using the Sfx cog as an API. The following class methods are available once you use `get_cog('Sfx')`. They will return `True` if queuing was successful, and `False` if queuing failed.
 
 ```python
     def enqueue_tts(self, vchan: discord.Channel,
@@ -78,12 +78,12 @@ I gotta run, folks. Droppy Jr. will stick around to answer the rest of your ques
 ![](http://i.imgur.com/Tfcg9H8.png)  
 
 **Wut. How does this even work?**  
-> The Sfx cog uses queues to play sound effects in an orderly fashion. The queues are First In, First Out (FIFO). This means all sound effects play nice and wait their turn. No cutting!  
+> The Sfx cog dispatches each sound effect request to a server specific queue. The server queues are First In, First Out (FIFO). This means all sound effects play nice and wait their turn. No cutting!
 
 <br>
 
 **Can I use Sfx as a standalone cog?**
-> Yes! The cog contains some fantastic sound effect management commands written by tmerc. Sfx is backwards compatible with tmerc's playsound cog (more to come on this).
+> Yes! The cog contains some fantastic sound effect management commands written by [tmerc](https://github.com/tmercswims), as well as built-in TTS. Use `[p]help` to see what it can do. Sfx is also backwards compatible with tmerc's [playsound cog](https://cogs.red/cogs/tmercswims/tmerc-cogs/playsound/).
 
 <br>
 
@@ -107,5 +107,5 @@ I gotta run, folks. Droppy Jr. will stick around to answer the rest of your ques
 
 <br>
 
-**Neat. But I don't want to install a separate cog. So I'm going to copy your code and include it in my own cog. Is that cool?**  
-> Please **don't do that**! The point of this project is to have one master queue of sound effects, so that multiple sound effect cogs can work alongside one another. If we have multiple cogs each trying to run their own version of an Sfx queue, we're going to have a bad time. In fact, my end goal is to have my work incorporated into future versions of the core audio cog, so that this cog won't even be necessary. If the Sfx cog isn't satisfying your needs for some reason, open an [issue](https://github.com/flapjax/FlapJack-Cogs/issues) on the repo.
+**Neat. But I don't want to make my users install a separate cog. So I'm going to copy your code and include it in my cog. Is that cool?**  
+> I'd ***really*** prefer if you didn't! The point of this project is to have one master queuer of sound effects, so that multiple sound effect cogs can work alongside one another. If we have multiple cogs each trying to run their own version of sfx queues, we're going to have a bad time. In fact, my end goal is to have my ideas incorporated into future versions of the core audio cog, so that this cog won't even be necessary. If the Sfx cog isn't satisfying your needs for some reason, open an [issue](https://github.com/flapjax/FlapJack-Cogs/issues) on the repo.
