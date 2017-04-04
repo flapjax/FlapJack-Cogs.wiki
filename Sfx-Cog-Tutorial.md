@@ -83,7 +83,7 @@ I gotta run, folks. Droppy Jr. will stick around to answer the rest of your ques
 <br>
 
 **Can I use Sfx as a standalone cog?**
-> Yes! The cog contains some fantastic sound effect management commands written by [tmerc](https://github.com/tmercswims), as well as built-in TTS. Use `[p]help` to see what it can do. Sfx is also backwards compatible with tmerc's [playsound cog](https://cogs.red/cogs/tmercswims/tmerc-cogs/playsound/).
+> Yes! The cog contains some fantastic sound effect commands written by [tmerc](https://github.com/tmercswims), as well as built-in TTS. Use `[p]help` to see what it can do. Sfx is also backwards compatible with tmerc's [playsound cog](https://cogs.red/cogs/tmercswims/tmerc-cogs/playsound/).
 
 <br>
 
